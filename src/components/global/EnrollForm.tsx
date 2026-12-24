@@ -286,8 +286,24 @@ const NASSCOMEnrollmentForm: React.FC<NASSCOMEnrollmentFormProps> = ({
         isNewUser ? 'You have been successfully enrolled!' : 'Welcome back! Enrollment successful.'
       );
 
+      // setTimeout(() => {
+      //   window.open(redirectUrl, '_blank');
+      //   setIsOpen(false);
+      // }, 2000);
       setTimeout(() => {
-        window.open(redirectUrl, '_blank');
+        const newTab = window.open(redirectUrl, '_blank');
+
+        if (!newTab || newTab.closed || typeof newTab.closed === 'undefined') {
+          // Popup blocked by the browser: ask the user to allow popups, or open via a click
+          toast.warning('Popup blocked! Please allow pop-ups for this site in your browser', {
+            duration: Infinity,
+            action: {
+              label: 'Open Course',
+              onClick: () => window.open(redirectUrl, '_blank'),
+            },
+          });
+        }
+
         setIsOpen(false);
       }, 2000);
     } catch (error: any) {
